@@ -1,0 +1,855 @@
+/* ==========================================================================
+   ROG BIKES — COMPARE MANAGER & COMPARISON PAGE STYLESHEET
+   BEM namespace: .rb-compare
+   Bright Technical Design: 1px hairline comparison matrix, Oswald display, Race-red accent
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Bottom Floating Compare Tray / Drawer
+   -------------------------------------------------------------------------- */
+.compare-drawer,
+.rb-compare-tray {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) translateY(calc(100% - 2.5rem));
+  z-index: 9998;
+  background-color: #FFFFFF;
+  border: 1px solid var(--rb-color-line, #D9DCE1);
+  border-bottom: none;
+  border-radius: var(--rb-radius, 0.25rem) var(--rb-radius, 0.25rem) 0 0;
+  box-shadow: var(--rb-shadow-2, 0 0.5rem 1.5rem rgb(17 20 24 / 0.10));
+  transition: transform var(--rb-dur, 240ms) var(--rb-ease, cubic-bezier(0.2, 0.7, 0.2, 1));
+  max-width: 90vw;
+  width: auto;
+}
+
+.compare-drawer.is-expanded {
+  transform: translateX(-50%) translateY(0);
+}
+
+.compare-drawer:not(.is-expanded) .compare-drawer__body {
+  visibility: hidden;
+}
+
+.compare-drawer[hidden] {
+  display: none;
+}
+
+body:has(.rb-sticky-atc.is-visible) .compare-drawer,
+body:has(.rb-sticky-atc.is-visible) .rb-compare-tray {
+  bottom: 5rem;
+}
+
+body:has(.rb-sticky-atc.is-visible) .compare-drawer:not(.is-expanded) .compare-drawer__body {
+  display: none;
+}
+
+@media (max-width: 991px) {
+  body:has(.rb-sticky-atc.is-visible) .compare-drawer,
+  body:has(.rb-sticky-atc.is-visible) .rb-compare-tray {
+    bottom: calc(var(--rb-dock-offset) + 5rem);
+  }
+
+  .compare-drawer,
+  .rb-compare-tray {
+    z-index: 940;
+  }
+}
+
+.compare-drawer__toggle,
+.rb-compare-tray__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  height: 2.5rem;
+  padding: 0 1.25rem;
+  white-space: nowrap;
+  background-color: var(--rb-color-ink, #111418);
+  color: #FFFFFF;
+  border: none;
+  font-family: var(--rb-font-display, 'Oswald', sans-serif);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: var(--rb-radius, 0.25rem) var(--rb-radius, 0.25rem) 0 0;
+  transition: background-color var(--rb-dur-fast, 150ms) ease;
+}
+
+@media (hover: hover) {
+  .compare-drawer__toggle:hover,
+  .rb-compare-tray__toggle:hover {
+    background-color: var(--rb-color-accent, #E10600);
+  }
+}
+
+.compare-count,
+.rb-compare-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--rb-color-accent, #E10600);
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 700;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+}
+
+.compare-drawer__body,
+.rb-compare-tray__body {
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.compare-drawer__items,
+.rb-compare-tray__items {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.compare-drawer__item {
+  width: 3.5rem;
+  height: 3.5rem;
+  background-color: var(--rb-color-surface, #F2F3F5);
+  border: 1px solid var(--rb-color-line, #D9DCE1);
+  border-radius: var(--rb-radius, 0.25rem);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.compare-drawer__item--empty {
+  color: var(--rb-color-muted, #6B7280);
+  font-size: 1.25rem;
+  border-style: dashed;
+}
+
+.compare-drawer__item-img {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  box-sizing: border-box;
+}
+
+.compare-drawer__item-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.compare-drawer__item-remove {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  background-color: var(--rb-color-ink, #111418);
+  color: #FFFFFF;
+  border: none;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  line-height: 1;
+  border-bottom-left-radius: 2px;
+}
+
+.compare-drawer__item-remove:hover {
+  background-color: var(--rb-color-accent, #E10600);
+}
+
+.compare-drawer__actions,
+.rb-compare-tray__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   2. Compare Popup Modal
+   -------------------------------------------------------------------------- */
+.compare-modal,
+.rb-compare-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+.compare-modal[hidden] {
+  display: none;
+}
+
+.compare-modal__overlay,
+.rb-compare-modal__overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgb(17 20 24 / 0.65);
+  backdrop-filter: blur(4px);
+  border: none;
+  cursor: pointer;
+}
+
+.compare-modal__content,
+.rb-compare-modal__content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 68rem;
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: #FFFFFF;
+  border: 1px solid var(--rb-color-line, #D9DCE1);
+  border-radius: var(--rb-radius, 0.25rem);
+  box-shadow: var(--rb-shadow-2, 0 0.5rem 1.5rem rgb(17 20 24 / 0.10));
+}
+
+.compare-modal__header,
+.rb-compare-modal__header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--rb-color-line, #D9DCE1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.compare-modal__title,
+.rb-compare-modal__title {
+  margin: 0;
+  font-family: var(--rb-font-display, 'Oswald', sans-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.compare-modal__close,
+.rb-compare-modal__close {
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--rb-color-muted, #6B7280);
+  cursor: pointer;
+}
+
+.compare-modal__close:hover {
+  color: var(--rb-color-accent, #E10600);
+}
+
+.compare-modal__body {
+  padding: 1.5rem;
+}
+
+.compare-modal__empty {
+  padding: 3rem 1rem;
+  text-align: center;
+  color: var(--rb-color-muted, #6B7280);
+  font-size: 0.9375rem;
+}
+
+/* Modal Desktop Table */
+.compare-table-wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--rb-color-line, #D9DCE1);
+  border-radius: var(--rb-radius, 0.25rem);
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--rb-color-line, #D9DCE1);
+  vertical-align: top;
+  font-size: 0.875rem;
+}
+
+.compare-table__label {
+  font-family: var(--rb-font-display, 'Oswald', sans-serif);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--rb-color-ink-2, #4A5160);
+  background-color: var(--rb-color-surface, #F2F3F5);
+  width: 12rem;
+}
+
+.compare-table__product-cell {
+  position: relative;
+  padding: 1.25rem 1rem;
+  text-align: center;
+  min-width: 14rem;
+}
+
+.compare-table__remove {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--rb-color-line, #D9DCE1);
+  border-radius: var(--rb-radius, 0.25rem);
+  background-color: #FFFFFF;
+  color: var(--rb-color-muted, #6B7280);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.compare-table__remove:hover {
+  border-color: var(--rb-color-accent, #E10600);
+  color: var(--rb-color-accent, #E10600);
+}
+
+.compare-table__product-image {
+  width: 7rem;
+  height: 7rem;
+  margin: 0 auto 0.75rem;
+  background-color: var(--rb-color-surface, #F2F3F5);
+  border: 1px solid var(--rb-color-line, #D9DCE1);
+  border-radius: var(--rb-radius, 0.25rem);
+  padding: 0.375rem;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.compare-table__product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.compare-table__product-title {
+  display: block;
+  font-family: var(--rb-font-body, 'Be Vietnam Pro', sans-serif);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--rb-color-ink, #111418);
+  text-decoration: none;
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+
+.compare-table__price {
+  font-family: var(--rb-font-display, 'Oswald', sans-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--rb-color-accent-ink, #B80500);
+}
+
+.compare-table__price-compare {
+  margin-left: 0.375rem;
+  font-size: 0.75rem;
+  color: var(--rb-color-muted, #6B7280);
+}
+
+.compare-variants {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.compare-variants__group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.compare-variants__name {
+  font-family: var(--rb-font-mono, 'Space Mono', monospace);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rb-color-muted, #6B7280);
+}
+
+.compare-variants__values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.compare-variants__chip {
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--rb-color-line, #D9DCE1);
+  border-radius: var(--rb-radius, 0.25rem);
+  background-color: var(--rb-color-surface, #F2F3F5);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--rb-color-ink, #111418);
+}
+
+.compare-status {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.compare-status--in {
+  color: var(--rb-color-success, #0F7B3F);
+}
+
+.compare-status--out {
+  color: var(--rb-color-muted, #6B7280);
+}
+
+/* Modal Mobile Cards */
+.compare-modal__cards {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .compare-table-wrapper {
+    display: none;
+  }
+  .compare-modal__cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .compare-card {
+    border: 1px solid var(--rb-color-line, #D9DCE1);
+    border-radius: var(--rb-radius, 0.25rem);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .compare-card__head {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+  }
+  .compare-card__image {
+    width: 4.5rem;
+    height: 4.5rem;
+    object-fit: contain;
+    background-color: var(--rb-color-surface, #F2F3F5);
+    border: 1px solid var(--rb-color-line, #D9DCE1);
+    border-radius: var(--rb-radius, 0.25rem);
+    padding: 0.25rem;
+  }
+  .compare-card__head-copy {
+    flex: 1;
+  }
+  .compare-card__title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--rb-color-ink, #111418);
+    text-decoration: none;
+  }
+  .compare-card__price {
+    margin: 0.25rem 0 0;
+    font-family: var(--rb-font-display, 'Oswald', sans-serif);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--rb-color-accent-ink, #B80500);
+  }
+  .compare-card__meta {
+    margin: 0;
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--rb-color-line, #D9DCE1);
+    border-bottom: 1px solid var(--rb-color-line, #D9DCE1);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.75rem;
+  }
+  .compare-card__row {
+    display: flex;
+    justify-content: space-between;
+  }
+  .compare-card__row dt {
+    color: var(--rb-color-ink-2, #4A5160);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Dedicated Full Page Compare (`page.compare`)
+   -------------------------------------------------------------------------- */
+.rb-compare-page {
+  display: block;
+  min-height: 60vh;
+  padding-bottom: 4rem;
+  background-color: var(--rb-color-bg, #FFFFFF);
+}
+
+.rb-compare-page__breadcrumb {
+  background-color: var(--rb-color-surface, #F2F3F5);
+  border-bottom: 1px solid var(--rb-color-line, #D9DCE1);
+  padding: 0.625rem 0;
+}
+
+.rb-compare-hero {
+  padding: 2.5rem 0 2rem;
+  border-bottom: 1px solid var(--rb-color-line, #D9DCE1);
+  background-color: #FFFFFF;
+}
+
+.rb-compare-hero__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.rb-compare-hero__badge {
+  display: inline-block;
+  background-color: var(--rb-color-accent, #E10600);
+  color: #FFFFFF;
+  font-family: var(--rb-font-display, 'Oswald', sans-serif);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--rb-radius, 0.25rem);
+  text-transform: uppercase;
+}
+
+.rb-compare-hero__info {
+  font-family: var(--rb-font-display, 'Oswald', sans-serif);
+  font-size: 0.75rem;
+  color: var(--rb-color-ink-2, #4A5160);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.rb-compare-hero__title {
+  margin: 0 0 0.5rem;
+  font-family: var(--rb-font-display, 'Oswald', sans-serif);
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--rb-color-ink, #111418);
+  line-height: var(--rb-lh-tight, 1.18);
+}
+
+.rb-compare-hero__desc {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--rb-color-ink-2, #4A5160);
+  max-width: 48rem;
+}
+
+.rb-compare-main {
+  padding: 2.5rem 0 4rem;
+}
+
+.rb-compare-page__status {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--rb-color-ink-2, #4A5160);
+}
+
+.rb-compare-page__status[hidden],
+.rb-compare-page__matrix-wrap[hidden] {
+  display: none;
+}
+
+.rb-compare-page__spinner {
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid var(--rb-color-line, #D9DCE1);
+  border-top-color: var(--rb-color-accent, #E10600);
+  border-radius: 50%;
+  animation: rb-spin 0.6s linear infinite;
+}
+
+/* Page Empty State */
+.rb-compare-page__empty {
+  padding: 4rem 1.5rem;
+  text-align: center;
+  background-color: var(--rb-color-surface, #F2F3F5);
+  border: 1px solid var(--rb-color-line, #D9DCE1);
+  border-radius: var(--rb-radius, 0.25rem);
+}
+
+.rb-compare-page__empty-box {
+  max-width: 32rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.rb-compare-page__empty-icon {
+  width: 4.5rem;
+  height: 4.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  border: 1px solid var(--rb-color-line, #D9DCE1);
+  color: var(--rb-color-muted, #6B7280);
+  margin-bottom: 0.5rem;
+}
+
+.rb-compare-page__empty-eyebrow {
+  font-family: var(--rb-font-display, 'Oswald', sans-serif);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rb-color-ink-2, #4A5160);
+}
+
+.rb-compare-page__empty-title {
+  margin: 0;
+  font-family: var(--rb-font-display, 'Oswald', sans-serif);
+  font-size: 1.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--rb-color-ink, #111418);
+}
+
+.rb-compare-page__empty-desc {
+  margin: 0 0 1rem;
+  font-size: 0.9375rem;
+  color: var(--rb-color-ink-2, #4A5160);
+  line-height: var(--rb-lh-base, 1.65);
+}
+
+.rb-compare-page__quicklinks {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rb-color-line, #D9DCE1);
+  width: 100%;
+}
+
+.rb-compare-page__quicklinks-title {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--rb-color-muted, #6B7280);
+  margin-bottom: 0.75rem;
+}
+
+.rb-compare-page__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+/* Page Matrix Table */
+.rb-compare-page__matrix-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.rb-compare-page__matrix-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--rb-color-line, #D9DCE1);
+}
+
+.rb-compare-page__matrix-eyebrow {
+  display: block;
+  font-family: var(--rb-font-display, 'Oswald', sans-serif);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rb-color-ink-2, #4A5160);
+}
+
+.rb-compare-page__matrix-title h3 {
+  margin: 0.25rem 0 0;
+  font-family: var(--rb-font-display, 'Oswald', sans-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--rb-color-ink, #111418);
+}
+
+.rb-compare-page__matrix-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.rb-compare-page .rb-btn--sm,
+.compare-drawer .rb-btn--sm,
+.compare-modal .rb-btn--sm {
+  min-height: 2.25rem;
+  height: 2.25rem;
+  padding: 0 0.875rem;
+  font-size: 0.8125rem;
+}
+
+.rb-compare-page__table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--rb-color-line, #D9DCE1);
+  border-radius: var(--rb-radius, 0.25rem);
+  background-color: #FFFFFF;
+}
+
+.rb-compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 48rem;
+}
+
+.rb-compare-table th,
+.rb-compare-table td {
+  padding: 1.125rem 1.25rem;
+  border: 1px solid var(--rb-color-line, #D9DCE1);
+  vertical-align: top;
+  font-size: 0.875rem;
+}
+
+.rb-compare-table__label {
+  width: 14rem;
+  min-width: 14rem;
+  background-color: var(--rb-color-surface, #F2F3F5);
+  font-family: var(--rb-font-display, 'Oswald', sans-serif);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--rb-color-ink-2, #4A5160);
+}
+
+.rb-compare-table__product-cell {
+  position: relative;
+  text-align: center;
+  min-width: 16rem;
+  padding: 1.5rem 1.25rem;
+}
+
+.rb-compare-table__remove {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--rb-color-line, #D9DCE1);
+  border-radius: var(--rb-radius, 0.25rem);
+  background-color: #FFFFFF;
+  color: var(--rb-color-muted, #6B7280);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.125rem;
+  line-height: 1;
+}
+
+.rb-compare-table__remove:hover {
+  border-color: var(--rb-color-accent, #E10600);
+  color: var(--rb-color-accent, #E10600);
+}
+
+.rb-compare-table__product-image {
+  width: 9rem;
+  height: 9rem;
+  margin: 0 auto 1rem;
+  background-color: var(--rb-color-surface, #F2F3F5);
+  border: 1px solid var(--rb-color-line, #D9DCE1);
+  border-radius: var(--rb-radius, 0.25rem);
+  padding: 0.5rem;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rb-compare-table__product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.rb-compare-table__product-title {
+  display: block;
+  font-family: var(--rb-font-body, 'Be Vietnam Pro', sans-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--rb-color-ink, #111418);
+  text-decoration: none;
+  line-height: 1.35;
+  margin-bottom: 0.5rem;
+}
+
+.rb-compare-table__product-title:hover {
+  color: var(--rb-color-accent, #E10600);
+}
+
+.rb-compare-table__price-group {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.rb-compare-table__price {
+  font-family: var(--rb-font-display, 'Oswald', sans-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--rb-color-accent-ink, #B80500);
+}
+
+.rb-compare-table__price-compare {
+  font-size: 0.8125rem;
+  color: var(--rb-color-muted, #6B7280);
+}
+
+.rb-compare-status {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.rb-compare-status--in {
+  color: var(--rb-color-success, #0F7B3F);
+}
+
+.rb-compare-status--out {
+  color: var(--rb-color-muted, #6B7280);
+}

@@ -1,0 +1,231 @@
+.rb-contact-page {
+  padding-bottom: 5rem;
+}
+
+.rb-contact-hero {
+  background: var(--rb-color-surface, #f2f3f5);
+  border-bottom: 1px solid var(--rb-color-line, #d9dce1);
+  padding: 3rem 0 2.5rem;
+  margin-bottom: 3rem;
+}
+
+.rb-contact-hero__content {
+  max-width: 52rem;
+}
+
+.rb-contact-hero__title {
+  font-family: var(--rb-font-display, 'Oswald', sans-serif);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  line-height: var(--rb-lh-tight, 1.18);
+  text-transform: uppercase;
+  color: var(--rb-color-ink, #111418);
+  margin: 0.75rem 0;
+}
+
+.rb-contact-hero__desc {
+  font-family: var(--rb-font-body, sans-serif);
+  font-size: 1rem;
+  line-height: var(--rb-lh-base, 1.6);
+  color: var(--rb-color-ink-2, #4a5160);
+  margin: 0;
+}
+
+.rb-contact-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 3rem;
+  align-items: flex-start;
+}
+
+@media (max-width: 992px) {
+  .rb-contact-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+.rb-contact-form-panel {
+  background: var(--rb-color-bg, #ffffff);
+  border: 1px solid var(--rb-color-line, #d9dce1);
+  border-radius: var(--rb-radius, 0.25rem);
+  padding: 2.5rem;
+  box-shadow: var(--rb-shadow-1, 0 0.0625rem 0.125rem rgba(17, 20, 24, 0.06));
+}
+
+@media (max-width: 600px) {
+  .rb-contact-form-panel {
+    padding: 1.5rem 1.25rem;
+  }
+}
+
+.rb-contact-form-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--rb-color-line, #d9dce1);
+}
+
+.rb-contact-form-kicker {
+  display: block;
+  font-family: var(--rb-font-display, 'Oswald', sans-serif);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--rb-color-accent, #e10600);
+  margin-bottom: 0.25rem;
+}
+
+.rb-contact-form-title {
+  font-family: var(--rb-font-display, 'Oswald', sans-serif);
+  font-size: 1.5rem;
+  line-height: var(--rb-lh-tight, 1.18);
+  text-transform: uppercase;
+  color: var(--rb-color-ink, #111418);
+  margin: 0;
+}
+
+.rb-contact-form-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 600px) {
+  .rb-contact-form-fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rb-form-feedback {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--rb-radius, 0.25rem);
+  margin-bottom: 1.5rem;
+  font-size: 0.9375rem;
+}
+
+.rb-form-feedback--success {
+  background: rgba(15, 123, 63, 0.1);
+  border: 1px solid var(--rb-color-success, #0f7b3f);
+  color: var(--rb-color-success, #0f7b3f);
+}
+
+.rb-form-feedback--error {
+  background: rgba(225, 6, 0, 0.08);
+  border: 1px solid var(--rb-color-accent, #e10600);
+  color: var(--rb-color-accent-ink, #b80500);
+}
+
+.rb-contact-info-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.rb-contact-info-card {
+  background: var(--rb-color-ink, #111418);
+  color: var(--rb-color-bg, #ffffff);
+  border-radius: var(--rb-radius, 0.25rem);
+  padding: 2rem;
+}
+
+.rb-contact-info-card__badge {
+  display: inline-block;
+  font-family: var(--rb-font-display, 'Oswald', sans-serif);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--rb-color-accent, #e10600);
+  margin-bottom: 0.5rem;
+}
+
+.rb-contact-info-card__title {
+  font-family: var(--rb-font-display, 'Oswald', sans-serif);
+  font-size: 1.25rem;
+  line-height: var(--rb-lh-tight, 1.18);
+  text-transform: uppercase;
+  color: var(--rb-color-bg, #ffffff);
+  margin: 0 0 0.5rem;
+}
+
+.rb-contact-info-card__text {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--rb-color-on-ink-2, #b4bac6);
+  margin: 0 0 1rem;
+}
+
+.rb-contact-info-card__phone {
+  display: block;
+  font-family: var(--rb-font-display, 'Oswald', sans-serif);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--rb-color-accent, #e10600);
+  text-decoration: none;
+  margin-bottom: 0.5rem;
+  transition: color var(--rb-dur-fast, 150ms) ease;
+}
+
+@media (hover: hover) {
+  .rb-contact-info-card__phone:hover {
+    color: var(--rb-color-accent-ink, #b80500);
+  }
+}
+
+.rb-contact-info-card__hours {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--rb-color-on-ink-2, #b4bac6);
+}
+
+.rb-contact-locations {
+  background: var(--rb-color-bg, #ffffff);
+  border: 1px solid var(--rb-color-line, #d9dce1);
+  border-radius: var(--rb-radius, 0.25rem);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.rb-contact-locations__title {
+  font-family: var(--rb-font-display, 'Oswald', sans-serif);
+  font-size: 1.125rem;
+  line-height: var(--rb-lh-tight, 1.18);
+  text-transform: uppercase;
+  color: var(--rb-color-ink, #111418);
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--rb-color-line, #d9dce1);
+}
+
+.rb-contact-location {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.rb-contact-location__name {
+  font-family: var(--rb-font-display, 'Oswald', sans-serif);
+  font-size: 0.9375rem;
+  text-transform: uppercase;
+  color: var(--rb-color-ink, #111418);
+}
+
+.rb-contact-location__address {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--rb-color-ink-2, #4a5160);
+  margin: 0;
+}
+
+.rb-contact-location__phone {
+  font-size: 0.75rem;
+  color: var(--rb-color-muted, #6b7280);
+}
+
+.rb-contact-quick-actions {
+  margin-top: 0.5rem;
+}

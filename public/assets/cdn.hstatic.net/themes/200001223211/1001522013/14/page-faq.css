@@ -1,0 +1,267 @@
+.rb-faq-page {
+  padding-bottom: 5rem;
+}
+
+.rb-faq-hero {
+  background: var(--rb-color-surface, #f2f3f5);
+  border-bottom: 1px solid var(--rb-color-line, #d9dce1);
+  padding: 3rem 0 2.5rem;
+  margin-bottom: 3rem;
+}
+
+.rb-faq-hero__content {
+  max-width: 48rem;
+}
+
+.rb-faq-hero__title {
+  font-family: var(--rb-font-display, 'Oswald', sans-serif);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  line-height: var(--rb-lh-tight, 1.18);
+  text-transform: uppercase;
+  color: var(--rb-color-ink, #111418);
+  margin: 0.75rem 0;
+}
+
+.rb-faq-hero__desc {
+  font-family: var(--rb-font-body, sans-serif);
+  font-size: 1rem;
+  line-height: var(--rb-lh-base, 1.6);
+  color: var(--rb-color-ink-2, #4a5160);
+  margin: 0 0 1.75rem;
+}
+
+.rb-faq-search-wrap {
+  position: relative;
+  max-width: 36rem;
+}
+
+.rb-faq-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.rb-faq-search svg {
+  position: absolute;
+  left: 1rem;
+  color: var(--rb-color-muted, #6b7280);
+  pointer-events: none;
+}
+
+.rb-faq-search input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.625rem 1rem 0.625rem 2.75rem;
+  font-family: var(--rb-font-body, sans-serif);
+  font-size: 0.9375rem;
+  background: var(--rb-color-bg, #ffffff);
+  border: 1px solid var(--rb-color-line, #d9dce1);
+  border-radius: var(--rb-radius, 0.25rem);
+  box-sizing: border-box;
+}
+
+.rb-faq-search input:focus {
+  outline: none;
+  border-color: var(--rb-color-accent, #e10600);
+  box-shadow: 0 0 0 2px rgba(225, 6, 0, 0.15);
+}
+
+.rb-faq-search-status {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--rb-color-muted, #6b7280);
+  margin-top: 0.375rem;
+  min-height: 1.125rem;
+}
+
+.rb-faq-layout {
+  display: grid;
+  grid-template-columns: 18rem 1fr;
+  gap: 3rem;
+  align-items: flex-start;
+}
+
+@media (max-width: 900px) {
+  .rb-faq-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+.rb-faq-aside {
+  position: sticky;
+  top: var(--rb-sticky-top, 6rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .rb-faq-aside {
+    position: static;
+  }
+}
+
+.rb-faq-aside__title {
+  font-family: var(--rb-font-display, 'Oswald', sans-serif);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--rb-color-muted, #6b7280);
+}
+
+.rb-faq-nav {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--rb-color-line, #d9dce1);
+  border-radius: var(--rb-radius, 0.25rem);
+  overflow: hidden;
+  background: var(--rb-color-bg, #ffffff);
+}
+
+.rb-faq-nav__link {
+  font-family: var(--rb-font-display, 'Oswald', sans-serif);
+  font-size: 0.9375rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--rb-color-ink, #111418);
+  padding: 0.875rem 1.25rem;
+  text-decoration: none;
+  border-bottom: 1px solid var(--rb-color-line, #d9dce1);
+  transition: all var(--rb-dur-fast, 150ms) var(--rb-ease);
+  border-left: 3px solid transparent;
+}
+
+.rb-faq-nav__link:last-child {
+  border-bottom: none;
+}
+
+.rb-faq-nav__link:hover {
+  background: var(--rb-color-surface, #f2f3f5);
+  color: var(--rb-color-accent, #e10600);
+}
+
+.rb-faq-nav__link.is-active {
+  background: var(--rb-color-surface, #f2f3f5);
+  border-left-color: var(--rb-color-accent, #e10600);
+  color: var(--rb-color-accent, #e10600);
+}
+
+.rb-faq-aside__cta {
+  background: var(--rb-color-surface, #f2f3f5);
+  border: 1px solid var(--rb-color-line, #d9dce1);
+  border-radius: var(--rb-radius, 0.25rem);
+  padding: 1.5rem;
+}
+
+.rb-faq-aside__cta h2 {
+  font-family: var(--rb-font-display, 'Oswald', sans-serif);
+  font-size: 1.125rem;
+  line-height: var(--rb-lh-tight, 1.18);
+  text-transform: uppercase;
+  margin: 0.75rem 0 0.5rem;
+}
+
+.rb-faq-aside__cta p {
+  font-size: 0.8125rem;
+  color: var(--rb-color-ink-2, #4a5160);
+  line-height: 1.5;
+  margin: 0 0 1rem;
+}
+
+.rb-faq-group {
+  margin-bottom: 3rem;
+}
+
+.rb-faq-group__title {
+  font-family: var(--rb-font-display, 'Oswald', sans-serif);
+  font-size: 1.5rem;
+  line-height: var(--rb-lh-tight, 1.18);
+  text-transform: uppercase;
+  color: var(--rb-color-ink, #111418);
+  margin: 0 0 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--rb-color-line, #d9dce1);
+}
+
+.rb-faq-group__items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.rb-faq-item {
+  background: var(--rb-color-bg, #ffffff);
+  border: 1px solid var(--rb-color-line, #d9dce1);
+  border-radius: var(--rb-radius, 0.25rem);
+  overflow: hidden;
+  transition: border-color var(--rb-dur-fast, 150ms) var(--rb-ease);
+}
+
+.rb-faq-item[open] {
+  border-color: var(--rb-color-ink, #111418);
+}
+
+.rb-faq-item__question {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--rb-font-body, sans-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--rb-color-ink, #111418);
+  user-select: none;
+  transition: color var(--rb-dur-fast, 150ms) ease;
+}
+
+@media (hover: hover) {
+  .rb-faq-item__question:hover {
+    color: var(--rb-color-accent, #E10600);
+  }
+}
+
+.rb-faq-item__question::-webkit-details-marker {
+  display: none;
+}
+
+.rb-faq-item__num {
+  font-family: var(--rb-font-display, 'Oswald', sans-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--rb-color-accent, #e10600);
+  flex-shrink: 0;
+}
+
+.rb-faq-item__text {
+  flex-grow: 1;
+}
+
+.rb-faq-item__icon {
+  flex-shrink: 0;
+  color: var(--rb-color-muted, #6b7280);
+  transition: transform var(--rb-dur-fast, 150ms) var(--rb-ease);
+}
+
+.rb-faq-item[open] .rb-faq-item__icon {
+  transform: rotate(180deg);
+  color: var(--rb-color-accent, #e10600);
+}
+
+.rb-faq-item__answer {
+  padding: 0 1.25rem 1.25rem 2.875rem;
+  font-size: 0.9375rem;
+  line-height: var(--rb-lh-base, 1.65);
+  color: var(--rb-color-ink-2, #4a5160);
+}
+
+.rb-faq-empty {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  background: var(--rb-color-surface, #f2f3f5);
+  border: 1px solid var(--rb-color-line, #d9dce1);
+  border-radius: var(--rb-radius, 0.25rem);
+  color: var(--rb-color-ink-2, #4a5160);
+}
