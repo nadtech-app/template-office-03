@@ -1,0 +1,127 @@
+/* ==========================================================================
+   ROG BIKES — MOBILE NAVIGATION DOCK (assets/mobile-dock.css)
+   Clean technical bottom dock for mobile devices
+   ========================================================================== */
+
+@media (max-width: 991px) {
+  :root {
+    --rb-dock-h: 3.75rem;
+    --rb-dock-offset: calc(var(--rb-dock-h) + env(safe-area-inset-bottom, 0px));
+  }
+  .rb-footer {
+    padding-bottom: calc(var(--rb-dock-h) + 1.5rem + env(safe-area-inset-bottom, 0px));
+  }
+  .back-to-top {
+    bottom: calc(var(--rb-dock-h) + 1rem + env(safe-area-inset-bottom, 0px));
+  }
+  .rb-float-social {
+    bottom: calc(var(--rb-dock-h) + 4.5rem + env(safe-area-inset-bottom, 0px));
+  }
+  .rb-sticky-atc,
+  .compare-drawer,
+  .rb-compare-tray {
+    bottom: var(--rb-dock-offset);
+  }
+  body:has(.compare-drawer:not([hidden])) .back-to-top {
+    bottom: calc(var(--rb-dock-h) + 3.5rem + env(safe-area-inset-bottom, 0px));
+  }
+  body:has(.compare-drawer:not([hidden])) .rb-float-social {
+    bottom: calc(var(--rb-dock-h) + 7rem + env(safe-area-inset-bottom, 0px));
+  }
+  body:has(.rb-sticky-atc.is-visible) .back-to-top {
+    bottom: calc(var(--rb-dock-h) + 8rem + env(safe-area-inset-bottom, 0px));
+  }
+  body:has(.rb-sticky-atc.is-visible) .rb-float-social {
+    bottom: calc(var(--rb-dock-h) + 11.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+.rb-mobile-dock {
+  display: block;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 950;
+  background-color: #FFFFFF;
+  border-top: 1px solid var(--rb-color-line);
+  padding: 0 0.5rem;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  box-shadow: 0 -0.25rem 1rem rgb(17 20 24 / 0.06);
+}
+
+@media (min-width: 992px) {
+  .rb-mobile-dock {
+    display: none;
+  }
+}
+
+.rb-mobile-dock__grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: 3.75rem;
+}
+
+.rb-mobile-dock__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  flex: 1 1 0;
+  height: 100%;
+  padding: 0.25rem 0;
+  color: var(--rb-color-ink-2);
+  text-decoration: none;
+  font-family: var(--rb-font-display);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color var(--rb-dur-fast) var(--rb-ease);
+}
+
+.rb-mobile-dock__item:hover,
+.rb-mobile-dock__item.is-active {
+  color: var(--rb-color-accent);
+}
+
+.rb-mobile-dock__icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.rb-mobile-dock__badge {
+  position: absolute;
+  top: -0.25rem;
+  right: -0.5rem;
+  min-width: 1rem;
+  height: 1rem;
+  padding: 0 0.25rem;
+  border-radius: var(--rb-radius-pill);
+  background-color: var(--rb-color-accent);
+  color: #FFFFFF;
+  font-family: var(--rb-font-mono);
+  font-size: 0.5625rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.rb-mobile-dock__badge[data-count="0"] {
+  display: none;
+}
+
+.rb-mobile-dock__label {
+  line-height: 1;
+}

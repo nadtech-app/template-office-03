@@ -1,0 +1,33 @@
+
+  @font-face {
+    font-family: 'Oswald Fallback';
+    font-style: normal;
+    font-weight: 500 700;
+    src: local('Arial Narrow'), local('Impact'), local('Arial');
+    size-adjust: 90%;
+    ascent-override: 105%;
+    descent-override: 30%;
+    line-gap-override: 0%;
+  }
+  @font-face {
+    font-family: 'Be Vietnam Pro Fallback';
+    font-style: normal;
+    font-weight: 400 700;
+    src: local('Arial'), local('Helvetica'), local('system-ui');
+    size-adjust: 100%;
+    ascent-override: 95%;
+    descent-override: 25%;
+    line-gap-override: 0%;
+  }
+  :root {
+      --rb-color-accent: #E10600;
+      --rb-color-surface: #F2F3F5;
+      --rb-radius: 0.25rem;
+      --rb-container-max: 82.5rem;
+  }
+  @supports (color: color-mix(in srgb, red, blue)) {
+    :root {
+      --rb-color-accent-ink: color-mix(in srgb, var(--rb-color-accent) 82%, #000);
+      --rb-color-surface-2: color-mix(in srgb, var(--rb-color-surface) 96%, #000);
+    }
+  }

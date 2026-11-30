@@ -1,0 +1,182 @@
+/* ==========================================================================
+   ROG BIKES — WISHLIST PAGE STYLESHEET
+   BEM namespace: .rb-wishlist
+   Bright Technical Design: Hairline grids, Oswald display, Race-red accent
+   ========================================================================== */
+
+.rb-wishlist-page {
+  display: block;
+  min-height: 60vh;
+  padding-bottom: 4rem;
+  background-color: var(--rb-color-bg, #FFFFFF);
+}
+
+.rb-wishlist-page__breadcrumb {
+  background-color: var(--rb-color-surface, #F2F3F5);
+  border-bottom: 1px solid var(--rb-color-line, #D9DCE1);
+  padding: 0.625rem 0;
+}
+
+.rb-breadcrumb__inner {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--rb-font-display, 'Oswald', sans-serif);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.rb-breadcrumb__link {
+  color: var(--rb-color-ink-2, #4A5160);
+  text-decoration: none;
+  transition: color var(--rb-dur-fast, 150ms) ease;
+}
+
+.rb-breadcrumb__link:hover {
+  color: var(--rb-color-accent, #E10600);
+}
+
+.rb-breadcrumb__sep {
+  color: var(--rb-color-line, #D9DCE1);
+}
+
+.rb-breadcrumb__current {
+  color: var(--rb-color-accent-ink, #B80500);
+  font-weight: 700;
+}
+
+/* Hero */
+.rb-wishlist-hero {
+  padding: 2.5rem 0 2rem;
+  border-bottom: 1px solid var(--rb-color-line, #D9DCE1);
+  background-color: #FFFFFF;
+}
+
+.rb-wishlist-hero__eyebrow {
+  display: block;
+  font-family: var(--rb-font-display, 'Oswald', sans-serif);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rb-color-ink-2, #4A5160);
+  margin-bottom: 0.25rem;
+}
+
+.rb-wishlist-hero__title {
+  margin: 0 0 0.5rem;
+  font-family: var(--rb-font-display, 'Oswald', sans-serif);
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--rb-color-ink, #111418);
+  line-height: var(--rb-lh-tight, 1.18);
+}
+
+.rb-wishlist-hero__desc {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--rb-color-ink-2, #4A5160);
+  max-width: 40rem;
+}
+
+/* Main Content */
+.rb-wishlist-main {
+  padding: 2.5rem 0 4rem;
+}
+
+.rb-wishlist__status {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--rb-color-ink-2, #4A5160);
+  font-size: 0.875rem;
+}
+
+.rb-wishlist__spinner {
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid var(--rb-color-line, #D9DCE1);
+  border-top-color: var(--rb-color-accent, #E10600);
+  border-radius: 50%;
+  animation: rb-spin 0.6s linear infinite;
+}
+
+.rb-wishlist__status[hidden],
+.rb-wishlist__empty[hidden],
+.rb-wishlist__grid[hidden] {
+  display: none;
+}
+
+/* Empty State */
+.rb-wishlist__empty {
+  padding: 4rem 1.5rem;
+  text-align: center;
+  background-color: var(--rb-color-surface, #F2F3F5);
+  border: 1px solid var(--rb-color-line, #D9DCE1);
+  border-radius: var(--rb-radius, 0.25rem);
+}
+
+.rb-wishlist__empty-box {
+  max-width: 32rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.rb-wishlist__empty-icon {
+  width: 4.5rem;
+  height: 4.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  border: 1px solid var(--rb-color-line, #D9DCE1);
+  color: var(--rb-color-muted, #6B7280);
+  margin-bottom: 0.5rem;
+}
+
+.rb-wishlist__empty-eyebrow {
+  font-family: var(--rb-font-display, 'Oswald', sans-serif);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rb-color-ink-2, #4A5160);
+}
+
+.rb-wishlist__empty-title {
+  margin: 0;
+  font-family: var(--rb-font-display, 'Oswald', sans-serif);
+  font-size: 1.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--rb-color-ink, #111418);
+}
+
+.rb-wishlist__empty-desc {
+  margin: 0 0 1rem;
+  font-size: 0.9375rem;
+  color: var(--rb-color-ink-2, #4A5160);
+  line-height: var(--rb-lh-base, 1.65);
+}
+
+/* Products Grid */
+.rb-wishlist__grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.rb-wishlist__item {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
