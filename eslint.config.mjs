@@ -7,6 +7,7 @@ const eslintConfig = defineConfig([
   ...nextTs,
   // Override default ignores of eslint-config-next.
   globalIgnores([
+    "public/assets/**", // vendored theme files from the cloned site
     // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",
